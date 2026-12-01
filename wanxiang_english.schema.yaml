@@ -1,0 +1,69 @@
+# Rime schema
+# encoding: utf-8
+
+schema:
+  schema_id: wanxiang_english
+  name: 万象英文
+  version: "LTS"
+  author:
+    - amzxyz
+  description: |
+    万象英文词库方案，作为次翻译器挂载到拼音方案中提供英文单词候选。
+
+switches:
+  - name: ascii_mode
+    reset: 0
+    states: [ ASCII-OFF, ASCII-ON ]
+
+engine:
+  processors:
+    - ascii_composer
+    - recognizer
+    - key_binder
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - matcher
+    - ascii_segmentor
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    - table_translator
+    - punct_translator
+  filters:
+    - uniquifier
+
+speller:
+  alphabet: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA
+  delimiter: " '"
+  algebra:
+    - derive/[.]//
+    - derive/[+]//
+    - derive/[-]//
+    - derive/^.+$/\L$0/
+    - derive/^.+$/\U$0/
+    - derive/^./\U$0/
+    - derive/^([a-z]{2})/\U$1/
+
+translator:
+  dictionary: wanxiang_english
+  enable_user_dict: false
+  initial_quality: 2
+  comment_format:
+    - xform/.*//
+
+key_binder:
+  import_preset: default
+
+punctuator:
+  __include: wanxiang_symbols:/ascii_symbol_table
+  __patch: wanxiang_symbols:/symbols
+
+recognizer:
+  import_preset: default
+  patterns:
+    punct: "^/([0-9]|10|[A-Za-z]*)$"

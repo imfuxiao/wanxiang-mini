@@ -1,0 +1,289 @@
+# Rime schema
+# encoding: utf-8
+
+# 复制自 wanxiang.schema.yaml，适配了微软双拼。
+# 双拼之间主要在 speller/algebra、speller/alphabet 和 translator/preedit_format 有区别。
+# 全拼的自定义文本和双拼可能有冲突，此处使用 custom_phrase_double（按需创建 custom_phrase_double.txt）。
+
+schema:
+  schema_id: double_pinyin_mspy
+  name: 微软双拼
+  version: "LTS"
+  author:
+    - amzxyz
+  description: |
+    万象拼音 - 微软双拼
+  dependencies:
+    - wanxiang_english    # 英文输入，作为次翻译器挂载到拼音方案
+    - wanxiang_mixedcode  # 中英混合编码
+    - wanxiang_reverse    # 部件拆字与笔画反查
+
+switches:
+  - name: ascii_mode
+    states: [ 中文, 英文 ]
+  - name: ascii_punct
+    states: [ 中标, 英标 ]
+  - name: full_shape
+    states: [ 半角, 全角 ]
+  - name: emoji
+    states: [ 表情关, 表情开 ]
+  - options: [ s2s, s2t, s2hk, s2tw ]
+    states: [ 简体, 通繁, 港繁, 臺繁 ]
+
+engine:
+  processors:
+    - ascii_composer
+    - recognizer
+    - key_binder
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - ascii_segmentor
+    - matcher
+    - abc_segmentor
+    - affix_segmentor@wanxiang_reverse
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    - punct_translator
+    - script_translator
+    - lua_translator@*wanxiang.shijian            # 日期、时间、农历、节气、节日
+    - lua_translator@*wanxiang.number_conversion  # 数字、金额大写（R 引导）
+    - lua_translator@*wanxiang.super_calculator   # 计算器（V 引导）
+    - table_translator@custom_phrase              # 自定义短语 custom_phrase_double.txt
+    - table_translator@wanxiang_english           # 英文输入
+    - table_translator@wanxiang_mixedcode         # 中英混合词汇
+    - table_translator@wanxiang_reverse           # 部件拆字与笔画反查
+  filters:
+    - reverse_lookup_filter@wanxiang_reverse_lookup
+    - simplifier@s2t
+    - simplifier@s2hk
+    - simplifier@s2tw
+    - simplifier@emoji
+    - uniquifier
+
+grammar:
+  language: wanxiang-lts-zh-hans
+  collocation_max_length: 6
+  collocation_min_length: 2
+  collocation_penalty: -14
+  non_collocation_penalty: -6
+  weak_collocation_penalty: -100
+  rear_penalty: -18
+
+translator:
+  dictionary: wanxiang
+  prism: double_pinyin_mspy
+  enable_completion: true
+  enable_user_dict: true
+  core_word_length: 4
+  max_word_length: 7
+  contextual_suggestions: false
+  max_homophones: 8
+  initial_quality: 3
+  comment_format:
+    - xform/.*//
+  preedit_format:
+    - xform/7/¹/
+    - xform/8/²/
+    - xform/9/³/
+    - xform/0/⁴/
+    - xform/([aoe])(\w)/0$2/
+    - xform/([bpmnljqxy])n/$1in/
+    - xform/(\w)g/$1eng/
+    - xform/(\w)q/$1iu/
+    - xform/([gkhvuirzcs])w/$1ua/
+    - xform/(\w)w/$1ia/
+    - xform/([dtnlgkhjqxyvuirzcs])r/$1uan/
+    - xform/0r/er/
+    - xform/([dtgkhvuirzcs])v/$1ui/
+    - xform/(\w)v/$1ve/
+    - xform/(\w)t/$1ve/
+    - xform/([gkhvuirzcs])y/$1uai/
+    - xform/(\w)y/$1v/
+    - xform/([dtnlgkhvuirzcs])o/$1uo/
+    - xform/(\w)p/$1un/
+    - xform/([jqx])s/$1iong/
+    - xform/(\w)s/$1ong/
+    - xform/([jqxnlb])d/$1iang/
+    - xform/(\w)d/$1uang/
+    - xform/(\w)f/$1en/
+    - xform/(\w)h/$1ang/
+    - xform/(\w)j/$1an/
+    - xform/(\w)k/$1ao/
+    - xform/(\w)l/$1ai/
+    - xform/(\w)z/$1ei/
+    - xform/(\w)x/$1ie/
+    - xform/(\w)c/$1iao/
+    - xform/(\w)b/$1ou/
+    - xform/(\w)m/$1ian/
+    - xform/(\w);/$1ing/
+    - xform/0(\w)/$1/
+    - "xform/(^|[ '])v/$1zh/"
+    - "xform/(^|[ '])i/$1ch/"
+    - "xform/(^|[ '])u/$1sh/"
+    - xform/([jqxy])v/$1u/
+    - xform/(?<=[A-Z])\s(?=[A-Z])//
+
+custom_phrase:
+  dictionary: ""
+  user_dict: custom_phrase_double
+  db_class: stabledb
+  enable_completion: false
+  enable_sentence: false
+  initial_quality: 99
+
+wanxiang_english:
+  dictionary: wanxiang_english
+  enable_completion: true
+  enable_sentence: false
+  enable_user_dict: false
+  initial_quality: 2.1
+  comment_format:
+    - xform/.*//
+
+wanxiang_mixedcode:
+  dictionary: wanxiang_mixedcode
+  enable_completion: true
+  enable_sentence: false
+  enable_user_dict: false
+  initial_quality: 2
+  comment_format:
+    - xform/.*//
+
+wanxiang_reverse:
+  tag: wanxiang_reverse
+  dictionary: wanxiang_reverse
+  enable_user_dict: false
+  enable_completion: true
+  prefix: "`"
+  tips: "〔反查：拆分|笔画〕"
+  comment_format:
+    - erase/^.*$//
+
+wanxiang_reverse_lookup:
+  tags: [ wanxiang_reverse ]
+  dictionary: wanxiang
+
+emoji:
+  option_name: emoji
+  opencc_config: wanxiang_emoji.json
+  tips: none
+  inherit_comment: false
+
+s2t:
+  option_name: s2t
+  opencc_config: wanxiang_s2t.json
+  tips: none
+  tags: [ abc, number, shijian ]
+
+s2hk:
+  option_name: s2hk
+  opencc_config: wanxiang_s2hk.json
+  tips: none
+  tags: [ abc, number, shijian ]
+
+s2tw:
+  option_name: s2tw
+  opencc_config: wanxiang_s2tw.json
+  tips: none
+  tags: [ abc, number, shijian ]
+
+punctuator:
+  digit_separators: ",.:"
+  __include: wanxiang_symbols:/symbol_table
+  __patch: wanxiang_symbols:/symbols
+
+calculator:
+  prefix: V
+  tips: 计算器
+
+recognizer:
+  import_preset: default
+  patterns:
+    punct: "^/(?!/)(?:[A-Za-z]+|[!-/:-@\\[-`{-~][!-/:-~]?[A-Za-z]?|[A-Za-z][!-\\+/:-<>-@\\\\\\^-`{-~][A-Za-z]?|[ADEIKLOTUadeilotu]-[A-Za-z]?|[CEHLNPRTWYc-ehpry]=[A-Za-z]?|[AC-EG-IKLNOR-Ua-eg-iklnor-u],[A-Za-z]?|[B-GIMPS-UZb-gimpstz]\\.[A-Za-z]?|\\([)A-Za-z]\\)|--[-.]|\\\\o/|[0-9]|0[3*~]|1(?:[0-9^]|10)|2[35^]|3[458^]|45|5[68]|78|88|\\*0|<3|\\^[0-9]|_[0-9]|~0|\\((?:[0-9]|[1-4][0-9]|50)\\)?)$"
+    wanxiang_reverse: "^`[A-Za-z7890;]+$"
+    number: "^R(-|-?[0-9]+[.:]?[0-9]*)$"
+    sjc: "^[/o]rc\\d+[-+=op]?$"
+    yr1: "^N0[1-9]?0?[1-9]?$"
+    yr2: "^N1[0-2]?0?[1-9]?$"
+    yr3: "^N0[1-9]?[1-2]?[0-9]?$"
+    yr4: "^N1[0-2]?[1-2]?[0-9]?$"
+    yr5: "^N0[1-9]?3?[01]?$"
+    yr6: "^N1[0-2]?3?[01]?$"
+    nyr1: "^N1(?:9[0-9]{0,6})?$"
+    nyr2: "^N2(?:0[0-9]{0,6})?$"
+    nyr_diff: "^N(19|20)[0-9]{6}-[0-9]{0,8}$"
+    calculator: "^V.*$"
+
+key_binder:
+  import_preset: default
+  shijian_keys: ["/", "o"]
+
+editor:
+  bindings:
+    space: confirm
+    Return: commit_raw_input
+    Control+Return: commit_script_text
+    Control+Shift+Return: commit_comment
+    BackSpace: revert
+    Delete: delete
+    Control+BackSpace: back_syllable
+    Control+Delete: delete_candidate
+    Escape: cancel
+
+navigator:
+  bindings:
+    Left: left_by_char_no_loop
+    Right: right_by_char_no_loop
+    Shift+Left: left_by_syllable
+    Shift+Right: right_by_syllable
+
+speller:
+  alphabet: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA7890;
+  initials: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA
+  delimiter: " '"
+  algebra:
+    __patch:
+      # 模糊音（按需取消注释）
+      # - wanxiang_algebra:/模糊音_nl
+      # - wanxiang_algebra:/模糊音_ry
+      # - wanxiang_algebra:/模糊音_hf
+      # - wanxiang_algebra:/模糊音_rl
+      # - wanxiang_algebra:/模糊音_kg
+      # - wanxiang_algebra:/模糊音_en_eng
+      # - wanxiang_algebra:/模糊音_in_ing
+      # - wanxiang_algebra:/模糊音_c_ch
+      # - wanxiang_algebra:/模糊音_z_zh
+      # - wanxiang_algebra:/模糊音_s_sh
+      - wanxiang_algebra:/base/微软双拼
+
+date_formats:
+  - "Y年m月d日"
+  - "Y-m-d"
+  - "Y/m/d"
+  - "Y.m.d"
+  - "Ymd"
+  - "Y年n月j日"
+  - "y年n月j日"
+  - "n月j日"
+time_formats:
+  - "H:M"
+  - "H点M分"
+  - "H:M:S"
+  - "H时M分S秒"
+  - "AI:M"
+  - "I:M P"
+datetime_formats:
+  - "Y-m-d H:M:S"
+  - "Y-m-dTH:M:S O"
+  - "YmdHMS"
+  - "Y年m月d日 H点M分"
+  - "y/m/d I:M p"
+english_date_formats:
+  - "B j, Y"
+  - "j b Y"
+  - "Y-m-d"

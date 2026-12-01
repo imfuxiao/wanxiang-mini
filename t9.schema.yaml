@@ -1,0 +1,249 @@
+# Rime schema
+# encoding: utf-8
+
+# 适配仓输入法 [Hamster](https://github.com/imfuxiao/Hamster/) & 元书输入法九宫格布局。
+#
+# 可选，支持英文：
+# 1. 解开 `engine/translators` 下 `table_translator@wanxiang_english` 的注释
+# 2. 通过补丁为 `wanxiang_english` 追加九键映射规则 `- xlit/abcdefghijklmnopqrstuvwxyz/22233344455566677778889999/`
+
+t9:
+  # 是否显示 rime 中原始的预编辑文本，默认为 true
+  # true: 对 preedit 不做处理，显示 rime 返回的原始 preedit 值。
+  # false: 根据候选字 comment 显示转换后的 preedit 内容。
+  #        注意：请务必保证候选字 comment 有效且正确，否则可能导致预编辑文本显示异常。
+  isDisplayOriginalPreedit: false
+
+schema:
+  schema_id: t9
+  name: 中文九键
+  version: "LTS"
+  author:
+    - amzxyz
+    - "[morse.hsiao](https://github.com/imfuxiao)"
+  description: |
+    万象拼音 - 中文九键 for 仓输入法 & 元书输入法
+  # dependencies:
+  #   - wanxiang_english  # 英文输入，按需开启
+
+switches:
+  - name: ascii_mode
+    states: [ 中文, 英文 ]
+  - name: ascii_punct
+    states: [ 中标, 英标 ]
+  - name: full_shape
+    states: [ 半角, 全角 ]
+  - name: emoji
+    states: [ 表情关, 表情开 ]
+  - options: [ s2s, s2t, s2hk, s2tw ]
+    states: [ 简体, 通繁, 港繁, 臺繁 ]
+
+engine:
+  processors:
+    - ascii_composer
+    - recognizer
+    - t9_processor
+    - key_binder
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - ascii_segmentor
+    - matcher
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    - punct_translator
+    - script_translator
+    - lua_translator@*wanxiang.shijian            # 日期、时间、农历、节气、节日（677/675/665 等）
+    - lua_translator@*wanxiang.number_conversion  # 数字、金额大写（R 引导）
+    - lua_translator@*wanxiang.super_calculator   # 计算器（= 引导）
+    - table_translator@custom_phrase              # 自定义短语 custom_phrase_t9.txt
+    # - table_translator@wanxiang_english         # 英文输入
+  filters:
+    - simplifier@s2t    # 简转繁
+    - simplifier@s2hk   # 简转港
+    - simplifier@s2tw   # 简转台
+    - simplifier@emoji  # Emoji
+    - uniquifier        # 去重
+
+grammar:
+  language: wanxiang-lts-zh-hans
+  collocation_max_length: 6
+  collocation_min_length: 2
+  collocation_penalty: -14
+  non_collocation_penalty: -6
+  weak_collocation_penalty: -100
+  rear_penalty: -18
+
+translator:
+  dictionary: wanxiang
+  prism: t9
+  enable_completion: true
+  enable_user_dict: true
+  core_word_length: 4
+  max_word_length: 7
+  contextual_suggestions: false
+  max_homophones: 8
+  initial_quality: 3
+  spelling_hints: 100
+  always_show_comments: true
+  comment_format:
+    - xform/m̀/m/
+    - xlit/āáǎàōóǒòēéěèīíǐìūúǔùǖǘǚǜüńňǹḿ/aaaaooooeeeeiiiiuuuuvvvvvnnnm/
+
+# 自定义短语：custom_phrase_t9.txt（编码要用数字）
+custom_phrase:
+  dictionary: ""
+  user_dict: custom_phrase_t9
+  db_class: stabledb
+  enable_completion: false
+  enable_sentence: false
+  initial_quality: 99
+
+wanxiang_english:
+  dictionary: wanxiang_english
+  enable_completion: true
+  enable_sentence: false
+  enable_user_dict: false
+  initial_quality: 2.1
+  comment_format:
+    - xform/.*//
+
+emoji:
+  option_name: emoji
+  opencc_config: wanxiang_emoji.json
+  tips: none
+  inherit_comment: false
+
+s2t:
+  option_name: s2t
+  opencc_config: wanxiang_s2t.json
+  tips: none
+  tags: [ abc, number, shijian ]
+
+s2hk:
+  option_name: s2hk
+  opencc_config: wanxiang_s2hk.json
+  tips: none
+  tags: [ abc, number, shijian ]
+
+s2tw:
+  option_name: s2tw
+  opencc_config: wanxiang_s2tw.json
+  tips: none
+  tags: [ abc, number, shijian ]
+
+# 计算器配置（九键使用 = 引导）
+calculator:
+  prefix: "="
+  tips: 计算器
+
+recognizer:
+  import_preset: default
+  patterns:
+    punct: "^/(?!/)(?:[A-Za-z]+|[!-/:-@\\[-`{-~][!-/:-~]?[A-Za-z]?|[A-Za-z][!-\\+/:-<>-@\\\\\\^-`{-~][A-Za-z]?|[ADEIKLOTUadeilotu]-[A-Za-z]?|[CEHLNPRTWYc-ehpry]=[A-Za-z]?|[AC-EG-IKLNOR-Ua-eg-iklnor-u],[A-Za-z]?|[B-GIMPS-UZb-gimpstz]\\.[A-Za-z]?|\\([)A-Za-z]\\)|--[-.]|\\\\o/|[0-9]+|0[3*~]|1(?:[0-9^]|10)|2[35^]|3[458^]|45|5[68]|78|88|\\*0|<3|\\^[0-9]|_[0-9]|~0|\\((?:[0-9]|[1-4][0-9]|50)\\)?)$"
+    number: "^R(-|-?[0-9]+[.:]?[0-9]*)$"
+    sjc: "^[/6]rc\\d+[-+=op]?$"
+    yr1: "^N0[1-9]?0?[1-9]?$"
+    yr2: "^N1[0-2]?0?[1-9]?$"
+    yr3: "^N0[1-9]?[1-2]?[0-9]?$"
+    yr4: "^N1[0-2]?[1-2]?[0-9]?$"
+    yr5: "^N0[1-9]?3?[01]?$"
+    yr6: "^N1[0-2]?3?[01]?$"
+    nyr1: "^N1(?:9[0-9]{0,6})?$"
+    nyr2: "^N2(?:0[0-9]{0,6})?$"
+    nyr_diff: "^N(19|20)[0-9]{6}-[0-9]{0,8}$"
+    calculator: "^=.+"
+
+# 九宫格 1 / @ / # 键上的符号序列
+punctuator:
+  digit_separators: ",.:"
+  __include: wanxiang_symbols:/symbol_table
+  __patch:
+    - wanxiang_symbols:/symbols
+    - wanxiang_symbols:/t9_sym
+
+# 输入时按 1 可以分词（注：移动端九宫格直接通过候选栏点选符号，不依赖连按 1 轮询）
+key_binder:
+  shijian_keys: ["/", "6"]
+  bindings:
+    - { when: has_menu, accept: 1, send: apostrophe }
+
+editor:
+  bindings:
+    space: confirm
+    Return: commit_raw_input
+    Control+Return: commit_script_text
+    Control+Shift+Return: commit_comment
+    BackSpace: revert
+    Delete: delete
+    Control+BackSpace: back_syllable
+    Control+Delete: delete_candidate
+    Escape: cancel
+
+navigator:
+  bindings:
+    Left: left_by_char_no_loop
+    Right: right_by_char_no_loop
+    Shift+Left: left_by_syllable
+    Shift+Right: right_by_syllable
+
+speller:
+  alphabet: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA987654321=
+  initials: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA987654321=
+  delimiter: " '"
+  algebra:
+    # 去除声调
+    - xform/m̀/me/
+    - xform/ḿ/me/
+    - xlit/āáǎàōóǒòēéěèīíǐìūúǔùǖǘǚǜüńňǹ/aaaaooooeeeeiiiiuuuuvvvvvnnn/
+    - derive/^ng$/eng/
+    - xform/^n$/en/
+    # 超级简拼
+    - abbrev/^([a-z]).+$/$1/
+    - abbrev/^([zcs]h).+$/$1/
+    # v u 转换及容错
+    - derive/^([nl])ve$/$1ue/
+    - derive/^([jqxy])u/$1v/
+    - derive/un$/uen/
+    - derive/ui$/uei/
+    - derive/iu$/iou/
+    - derive/([aeiou])ng$/$1gn/
+    - derive/([dtngkhrzcs])o(u|ng)$/$1o/
+    - derive/ong$/on/
+    - derive/ao$/oa/
+    - derive/([iu])a(o|ng?)$/a$1$2/
+    # 九宫格数字映射（保留全拼字母供 t9_processor 锁定音节）
+    - derive/^(.*)$/\U$1/
+    - xlit/ABCDEFGHIJKLMNOPQRSTUVWXYZ/22233344455566677778889999/
+
+date_formats:
+  - "Y年m月d日"
+  - "Y-m-d"
+  - "Y/m/d"
+  - "Y.m.d"
+  - "Ymd"
+  - "Y年n月j日"
+  - "y年n月j日"
+  - "n月j日"
+time_formats:
+  - "H:M"
+  - "H点M分"
+  - "H:M:S"
+  - "H时M分S秒"
+  - "AI:M"
+  - "I:M P"
+datetime_formats:
+  - "Y-m-d H:M:S"
+  - "Y-m-dTH:M:S O"
+  - "YmdHMS"
+  - "Y年m月d日 H点M分"
+  - "y/m/d I:M p"
+english_date_formats:
+  - "B j, Y"
+  - "j b Y"
+  - "Y-m-d"

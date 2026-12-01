@@ -1,0 +1,10 @@
+dist/
+build/
+sync/
+*.userdb/
+lua/*.userdb/
+installation.yaml
+user.yaml
+*.custom.yaml
+.DS_Store
+opencc/wanxiang/*.ocd2
