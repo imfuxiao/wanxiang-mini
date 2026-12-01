@@ -1,0 +1,41 @@
+.build: &build
+  docker:
+    image: ubuntu:22.04
+  stages:
+    - name: Install build dependencies
+      env:
+        PACKAGE_NAME: wanxiang-mini
+      script: |
+        # Ubuntu 替换 archive/security 源示例（以阿里云为例）
+        sed -i 's@//.*archive.ubuntu.com@//mirrors.aliyun.com@g' /etc/apt/sources.list \
+        && sed -i 's@//.*security.ubuntu.com@//mirrors.aliyun.com@g' /etc/apt/sources.list \
+        && apt-get clean && apt-get update \
+        && apt-get install -y --no-install-recommends ca-certificates make opencc rsync zip \
+        && rm -rf /var/lib/apt/lists/*
+    - name: Build schema package
+      env:
+        PACKAGE_NAME: wanxiang-mini
+      script: make build
+    # 1. 创建 Release（自动关联当前触发的 Tag 版本号）
+    - name: create release
+      type: git:release
+      options:
+        # title 可选，不填默认使用 Tag 名作为标题
+        # title: ${CNB_BRANCH}
+        # description: 正式版本发布
+        latest: true
+    # 2. 上传
+    - name: release 上传所有产物
+      image: cnbcool/attachments:latest
+      settings:
+        attachments:
+          - ./dist/*.zip
+
+main:
+  web_trigger:
+    - name: "web_trigger-build"
+      <<: *build
+$:
+  tag_push:
+    - name: "tag-push-build"
+      <<: *build
