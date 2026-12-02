@@ -99,7 +99,6 @@ rsync -a \
   --exclude='/sync/' \
   --exclude='*.userdb/' \
   --exclude='/*.md' \
-  --exclude='/LICENSE' \
   --exclude='/version.txt' \
   --exclude='/installation.yaml' \
   --exclude='/user.yaml' \
