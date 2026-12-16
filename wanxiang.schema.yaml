@@ -29,8 +29,8 @@ switches:
     states: [ 半角, 全角 ]
   - name: emoji
     states: [ 表情关, 表情开 ]
-  - options: [ s2s, s2t, s2hk, s2tw ]
-    states: [ 简体, 通繁, 港繁, 臺繁 ]
+  - name: traditionalization
+    states: [ 简, 繁 ]
 
 # 输入引擎
 engine:
@@ -62,10 +62,8 @@ engine:
     - table_translator@wanxiang_reverse           # 部件拆字与笔画反查
   filters:
     - reverse_lookup_filter@wanxiang_reverse_lookup  # 反查注音滤镜
-    - simplifier@s2t                                 # 简转繁
-    - simplifier@s2hk                                # 简转港
-    - simplifier@s2tw                                # 简转台
     - simplifier@emoji                               # Emoji
+    - simplifier@traditionalize                      # 简繁切换
     - uniquifier                                     # 去重
 
 grammar:
@@ -152,23 +150,11 @@ emoji:
   inherit_comment: false
 
 # 简繁切换
-s2t:
-  option_name: s2t
-  opencc_config: wanxiang_s2t.json
-  tips: none
-  tags: [ abc, number, shijian ]
-
-s2hk:
-  option_name: s2hk
-  opencc_config: wanxiang_s2hk.json
-  tips: none
-  tags: [ abc, number, shijian ]
-
-s2tw:
-  option_name: s2tw
-  opencc_config: wanxiang_s2tw.json
-  tips: none
-  tags: [ abc, number, shijian ]
+traditionalize:
+  option_name: traditionalization  # 对应 switches 中的 name
+  opencc_config: wanxiang_s2t.json  # wanxiang_s2t.json | wanxiang_s2hk.json | wanxiang_s2tw.json | s2t.json | s2hk.json | s2tw.json | s2twp.json
+  tips: none  # 转换提示: all 都显示 | char 仅单字显示 | none 不显示
+  tags: [ abc, number, shijian ]  # 限制在对应 tag，不对其他如反查的内容做简繁转换
 
 # 标点符号
 punctuator:
