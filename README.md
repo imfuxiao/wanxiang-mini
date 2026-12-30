@@ -4,7 +4,7 @@
 
 **wanxiang-mini** 是基于 [amzxyz/rime-wanxiang](https://github.com/amzxyz/rime-wanxiang) 精简整理的 Rime 中文输入方案。
 
-本项目保留万象拼音核心的带调词库、语言模型（语法模型）能力以及少量高频实用的 Lua 脚本，去除了辅助码与重型扩展，将全拼、7 种常见双拼与移动端九键/十四键/十八键整合为一套结构清晰、开箱即用的轻量方案。
+本项目保留万象拼音核心的带调词库以及少量高频实用的 Lua 脚本，去除了语法模型依赖、辅助码与重型扩展，将全拼、7 种常见双拼与移动端九键/十四键/十八键整合为一套结构清晰、开箱即用的轻量方案。
 
 ---
 
@@ -59,8 +59,7 @@
 ## 安装说明
 
 1. **下载方案包**：前往 [Releases](https://github.com/imfuxiao/wanxiang-mini/releases) 下载 `wanxiang-mini.zip`（已内置编译好的 OpenCC `.ocd2` 词典），解压到 Rime 用户目录。
-2. **下载语法模型（必装）**：从 [RIME-LMDG](https://github.com/amzxyz/RIME-LMDG/releases/download/LTS/wanxiang-lts-zh-hans.gram) 下载 `wanxiang-lts-zh-hans.gram`，放入 Rime 用户目录根目录（与 `default.yaml` 同级）。
-3. **重新部署**：在 Rime 前端执行重新部署即可生效。
+2. **重新部署**：在 Rime 前端执行重新部署即可生效。
 
 ---
 
@@ -97,12 +96,11 @@ GitHub Actions（`.github/workflows/release-build.yml`）支持手动触发以�
 
 - **上游主仓库**：[amzxyz/rime-wanxiang](https://github.com/amzxyz/rime-wanxiang)（万象拼音输入方案）
 - **上游词库仓库**：[amzxyz/rime-wanxiang-data](https://github.com/amzxyz/rime-wanxiang-data)
-- **配套语法模型**：[amzxyz/RIME-LMDG](https://github.com/amzxyz/RIME-LMDG)
 
 相对于上游 `amzxyz/rime-wanxiang`，**wanxiang-mini** 所作的主要修改包括：
 
-- 精简原 Base / Pro / Lite / Pure 多分支体系与重型 Lua 模块，仅保留 `shijian.lua`、`number_conversion.lua`、`super_calculator.lua`。
-- 独立整理全拼、7 种双拼方案以及移动端九键（`t9`）、十四键（`t14`）、十八键（`t18`）配置，并修复多处双拼预编辑、模糊音及日期正则问题。
+- 精简原 Base / Pro / Lite / Pure 多分支体系、语法模型依赖、模糊音配置与重型 Lua 模块，仅保留 `shijian.lua`、`number_conversion.lua`、`super_calculator.lua`。
+- 独立整理全拼、7 种双拼方案以及移动端九键（`t9`）、十四键（`t14`）、十八键（`t18`）配置，并修复多处双拼预编辑及日期正则问题。
 - 重构本地 `Makefile` / `scripts/build.sh` 与 GitHub Actions，仅保留单一整合方案的编译打包与发布流程。
 
 ---

@@ -60,15 +60,6 @@ engine:
     - simplifier@traditionalize  # 简繁切换
     - uniquifier                 # 去重
 
-grammar:
-  language: wanxiang-lts-zh-hans
-  collocation_max_length: 6
-  collocation_min_length: 2
-  collocation_penalty: -14
-  non_collocation_penalty: -6
-  weak_collocation_penalty: -100
-  rear_penalty: -18
-
 translator:
   dictionary: wanxiang
   prism: t14
@@ -76,8 +67,6 @@ translator:
   enable_user_dict: true
   core_word_length: 4
   max_word_length: 7
-  contextual_suggestions: false
-  max_homophones: 8
   initial_quality: 3
   comment_format:
     - xform/.*//
@@ -171,17 +160,6 @@ speller:
   delimiter: " '"
   algebra:
     __patch:
-      # 模糊音（按需取消注释）
-      # - wanxiang_algebra:/模糊音_nl
-      # - wanxiang_algebra:/模糊音_ry
-      # - wanxiang_algebra:/模糊音_hf
-      # - wanxiang_algebra:/模糊音_rl
-      # - wanxiang_algebra:/模糊音_kg
-      # - wanxiang_algebra:/模糊音_en_eng
-      # - wanxiang_algebra:/模糊音_in_ing
-      # - wanxiang_algebra:/模糊音_c_ch
-      # - wanxiang_algebra:/模糊音_z_zh
-      # - wanxiang_algebra:/模糊音_s_sh
       - wanxiang_algebra:/base/全拼
       - wanxiang_algebra:/14jian
 

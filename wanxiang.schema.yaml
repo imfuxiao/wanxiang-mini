@@ -10,7 +10,7 @@ schema:
     - amzxyz
   description: |
     万象拼音 - 中文全拼
-    带调词库、语法模型，仅保留日期时间、计算器、数字金额大写 Lua 实用脚本。
+    带调词库，仅保留日期时间、计算器、数字金额大写 Lua 实用脚本。
   dependencies:
     - wanxiang_english    # 英文输入，作为次翻译器挂载到拼音方案
     - wanxiang_mixedcode  # 中英混合编码
@@ -66,15 +66,6 @@ engine:
     - simplifier@traditionalize                      # 简繁切换
     - uniquifier                                     # 去重
 
-grammar:
-  language: wanxiang-lts-zh-hans
-  collocation_max_length: 6
-  collocation_min_length: 2
-  collocation_penalty: -14
-  non_collocation_penalty: -6
-  weak_collocation_penalty: -100
-  rear_penalty: -18
-
 # 主翻译器，拼音
 translator:
   dictionary: wanxiang          # 挂载主词库 wanxiang.dict.yaml
@@ -83,8 +74,6 @@ translator:
   enable_user_dict: true        # 是否开启自动调频（用户词典）
   core_word_length: 4           # >0 启用，按段学词 + 相邻段拼接
   max_word_length: 7            # >0 启用，过长短语不记整词，只加元素权重
-  contextual_suggestions: false
-  max_homophones: 8
   initial_quality: 3            # 拼音的权重应该比英文大
   comment_format:
     - xform/.*//
@@ -218,17 +207,6 @@ speller:
   delimiter: " '"
   algebra:
     __patch:
-      # 模糊音（按需取消注释）
-      # - wanxiang_algebra:/模糊音_nl
-      # - wanxiang_algebra:/模糊音_ry
-      # - wanxiang_algebra:/模糊音_hf
-      # - wanxiang_algebra:/模糊音_rl
-      # - wanxiang_algebra:/模糊音_kg
-      # - wanxiang_algebra:/模糊音_en_eng
-      # - wanxiang_algebra:/模糊音_in_ing
-      # - wanxiang_algebra:/模糊音_c_ch
-      # - wanxiang_algebra:/模糊音_z_zh
-      # - wanxiang_algebra:/模糊音_s_sh
       - wanxiang_algebra:/base/全拼
 
 # Lua 配置: shijian.lua 日期时间格式

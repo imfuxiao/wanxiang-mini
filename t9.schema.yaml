@@ -68,15 +68,6 @@ engine:
     - simplifier@traditionalize  # 简繁切换
     - uniquifier                 # 去重
 
-grammar:
-  language: wanxiang-lts-zh-hans
-  collocation_max_length: 6
-  collocation_min_length: 2
-  collocation_penalty: -14
-  non_collocation_penalty: -6
-  weak_collocation_penalty: -100
-  rear_penalty: -18
-
 translator:
   dictionary: wanxiang
   prism: t9
@@ -84,8 +75,6 @@ translator:
   enable_user_dict: true
   core_word_length: 4
   max_word_length: 7
-  contextual_suggestions: false
-  max_homophones: 8
   initial_quality: 3
   spelling_hints: 100
   always_show_comments: true
