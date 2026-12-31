@@ -74,10 +74,6 @@ translator:
   comment_format:
     - xform/.*//
   preedit_format:
-    - xform/7/¹/
-    - xform/8/²/
-    - xform/9/³/
-    - xform/0/⁴/
     - xform/([aoe])(\w)/0$2/
     - xform/([bpmnljqxy])n/$1in/
     - xform/(\w)g/$1eng/
@@ -179,7 +175,7 @@ recognizer:
   import_preset: default
   patterns:
     punct: "^/(?!/)(?:[A-Za-z]+|[!-/:-@\\[-`{-~][!-/:-~]?[A-Za-z]?|[A-Za-z][!-\\+/:-<>-@\\\\\\^-`{-~][A-Za-z]?|[ADEIKLOTUadeilotu]-[A-Za-z]?|[CEHLNPRTWYc-ehpry]=[A-Za-z]?|[AC-EG-IKLNOR-Ua-eg-iklnor-u],[A-Za-z]?|[B-GIMPS-UZb-gimpstz]\\.[A-Za-z]?|\\([)A-Za-z]\\)|--[-.]|\\\\o/|[0-9]|0[3*~]|1(?:[0-9^]|10)|2[35^]|3[458^]|45|5[68]|78|88|\\*0|<3|\\^[0-9]|_[0-9]|~0|\\((?:[0-9]|[1-4][0-9]|50)\\)?)$"
-    wanxiang_reverse: "^`[A-Za-z7890;]+$"
+    wanxiang_reverse: "^`[A-Za-z;]+$"
     number: "^R(-|-?[0-9]+[.:]?[0-9]*)$"
     sjc: "^[/o]rc\\d+[-+=op]?$"
     yr1: "^N0[1-9]?0?[1-9]?$"
@@ -217,12 +213,12 @@ navigator:
     Shift+Right: right_by_syllable
 
 speller:
-  alphabet: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA7890;
+  alphabet: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA;
   initials: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA
   delimiter: " '"
   algebra:
     __patch:
-      - wanxiang_algebra:/base/搜狗双拼
+      - wanxiang_algebra:/lite/搜狗双拼
 
 date_formats:
   - "Y年m月d日"

@@ -70,11 +70,6 @@ translator:
   initial_quality: 3
   comment_format:
     - xform/.*//
-  preedit_format:
-    - xform/7/¹/
-    - xform/8/²/
-    - xform/9/³/
-    - xform/0/⁴/
 
 custom_phrase:
   dictionary: ""
@@ -155,12 +150,12 @@ navigator:
     Shift+Right: right_by_syllable
 
 speller:
-  alphabet: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA7890
+  alphabet: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA
   initials: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA
   delimiter: " '"
   algebra:
     __patch:
-      - wanxiang_algebra:/base/全拼
+      - wanxiang_algebra:/lite/全拼
       - wanxiang_algebra:/14jian
 
 date_formats:

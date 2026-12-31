@@ -21,7 +21,7 @@ schema_list:
 
 # 菜单
 menu:
-  page_size: 6  # 候选词个数，不得超过 6 个，7890 代表声调
+  page_size: 6  # 候选词个数
   alternative_select_labels: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]  # 修改候选项标签，Windows 用这行会自动加点
   # alternative_select_labels: [ ⒈, ⒉, ⒊, ⒋, ⒌, ⒍, ⒎, ⒏, ⒐, ⒑ ]  # 修改候选项标签，Linux 用这行
   # alternative_select_keys: ASDFGHJKL  # 如编码字符占用数字键，则需另设选字键
