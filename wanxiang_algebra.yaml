@@ -16,7 +16,7 @@ lite:
       - derive/^([jqxy])v$/$1u/
       - derive/^([jqxy])u$/$1v/
       - abbrev/^([qwrtypsdfghjklzxcbnm]).+$/$1/  #不携带元音的声母派生出首字母简码来
-      - abbrev/^([aoe])([ioun])$/$1/  #携带两个字符的元音首字母派生出简码来
+      - abbrev/^([aoe]).+$/$1/  #元音开头的音节派生出首字母简码来
       - derive/([zcs])h(a|e|i|u|ai|ei|an|en|ou|uo|ua|un|ui|uan|uai|uang|ang|eng|ong)$/h$1$2/  # hzi → zhi
       - derive/([zcs])h([aeiu])$/$1$2h/  # zih → zhi
       # ai
@@ -118,7 +118,7 @@ lite:
       - xform/in$/Ⓝ/
       - xlit/ⓆⓌⓇⓉⓎⓊⒾⓄⓅⓈⒹⒻⒼⒽⓂⒿⒸⓀⓁⓏⓍⓋⒷⓃ/qwrtyuiopsdfghmjcklzxvbn/
       - xform/^(aj|ak|al|ob|ez|ef)$//  # 释放非原本自然码规则
-      #- abbrev/^([a-z]).+$/$1/   #简拼
+      - abbrev/^([a-z]).+$/$1/   #简拼
 
   小鹤双拼:
     __append:
@@ -159,7 +159,7 @@ lite:
       - xform/in$/Ⓑ/
       - xlit/ⓆⓌⓇⓉⓎⓊⒾⓄⓅⓈⒹⒻⒼⒽⒿⓀⓁⓏⓍⒸⓋⒷⓃⓂ/qwrtyuiopsdfghjklzxcvbnm/
       - xform/^(aj|ac|ad|ew|ef|oz)$//
-      #- abbrev/^([a-z]).+$/$1/   #简拼
+      - abbrev/^([a-z]).+$/$1/   #简拼
 
   搜狗双拼:
     __append:
@@ -200,7 +200,7 @@ lite:
       - xform/in$/Ⓝ/
       - xform/ing$/;/
       - xlit/ⓆⓌⓇⓉⓎⓊⒾⓄⓅⓈⒹⒻⒼⒽⓂⒿⒸⓀⓁⓏⓍⓋⒷⓃ/qwrtyuiopsdfghmjcklzxvbn/
-      #- abbrev/^([a-z]).+$/$1/   #简拼
+      - abbrev/^([a-z]).+$/$1/   #简拼
 
   微软双拼:
     __append:
@@ -242,7 +242,7 @@ lite:
       - xform/in$/Ⓝ/
       - xform/ing$/;/
       - xlit/ⓆⓌⓇⓉⓎⓊⒾⓄⓅⓈⒹⒻⒼⒽⓂⒿⒸⓀⓁⓏⓍⓋⒷⓃ/qwrtyuiopsdfghmjcklzxvbn/
-      #- abbrev/^([a-z]).+$/$1/   #简拼
+      - abbrev/^([a-z]).+$/$1/   #简拼
 
   智能ABC:
     __append:
@@ -279,7 +279,7 @@ lite:
       - xform/un$/Ⓝ/
       - xform/(?:[uv]e|ui)$/Ⓜ/
       - xlit/ⓆⓌⒺⓇⓉⓎⓄⓅⒶⓈⒹⒻⒼⒽⒿⓀⓁⓏⓍⒸⓋⒷⓃⓂ/qwertyopasdfghjklzxcvbnm/
-      #- abbrev/^([a-z]).+$/$1/   #简拼
+      - abbrev/^([a-z]).+$/$1/   #简拼
 
   紫光双拼:
     __append:
@@ -317,7 +317,7 @@ lite:
       - xform/ao$/Ⓠ/
       - xform/an$/Ⓡ/
       - xlit/ⓌⓉⓎⓊⒾⓄⓅⒶⒼⓈⒹⒻⒽⒿⓀⓁⓏⓍⒷⓃⓂⓆⓇ/wtyuiopagsdfhjklzxbnmqr/
-      #- abbrev/^([a-z]).+$/$1/   #简拼
+      - abbrev/^([a-z]).+$/$1/   #简拼
 
   拼音加加:
     __append:
@@ -357,6 +357,7 @@ lite:
       - xform/(.)ou$/$1Ⓟ/
       - xform/in$/Ⓛ/
       - xlit/ⓆⓌⓇⓉⓎⓊⒾⓄⓅⓈⒹⒻⒼⒽⓂⒿⒸⓀⓁⓏⓍⓋⒷⓃ/qwrtyuiopsdfghmjcklzxvbn/
+      - abbrev/^([a-z]).+$/$1/   #简拼
 
   国标双拼:
     __append:
